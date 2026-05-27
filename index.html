@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alien Survival (Выживание пришельцев)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI Overlay Layer -->
+    <div class="ui-layer" id="uiLayer">
+        <div class="top-bar">
+            <div class="status-bars">
+                <div class="bar-container">
+                    <span class="bar-label">Здоровье</span>
+                    <div class="bar-fill health" id="healthBar" style="width: 100%;"></div>
+                </div>
+                <div class="bar-container">
+                    <span class="bar-label">Голод</span>
+                    <div class="bar-fill hunger" id="hungerBar" style="width: 100%;"></div>
+                </div>
+                <div class="bar-container">
+                    <span class="bar-label">Кислород</span>
+                    <div class="bar-fill oxygen" id="oxygenBar" style="width: 100%;"></div>
+                </div>
+            </div>
+            
+            <div class="top-right-controls">
+                <div class="panel icon-btn" id="craftBtn" title="Изготовление (Crafting)">
+                    🛠️
+                </div>
+                <div class="panel icon-btn" id="notebookBtn" title="Блокнот (Notebook)">
+                    📓
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-bar">
+            <div class="action-log panel" id="actionLog">
+                <p>Аварийная посадка завершена.</p>
+                <p>Системы жизнеобеспечения... КРИТИЧЕСКИ.</p>
+            </div>
+            
+            <div class="panel controls-hint">
+                Движение <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd><br/>
+                Блокнот <kbd>N</kbd><br/>
+                Крафт <kbd>C</kbd><br/>
+                ЛКМ - Действие<br/>
+                ПКМ - Осмотр
+            </div>
+        </div>
+    </div>
+
+    <!-- Crafting Overlay -->
+    <div class="overlay hidden" id="craftingOverlay">
+        <div class="crafting-panel">
+            <button class="close-btn" id="closeCrafting">×</button>
+            <h2>Верстак (Crafting Table)</h2>
+            <div class="inventory" id="inventoryDisplay">
+                <!-- Inventory items will be injected here -->
+            </div>
+            <div class="recipes" id="recipeList">
+                <!-- Recipes will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notebook Overlay -->
+    <div class="overlay hidden" id="notebookOverlay">
+        <div class="notebook-panel">
+            <button class="close-btn" id="closeNotebook">×</button>
+            <div class="notebook-left">
+                <textarea class="notebook-textarea" placeholder="Напишите здесь свои мысли о выживании..."></textarea>
+            </div>
+            <div class="notebook-right">
+                <div class="notebook-toolbar">
+                    <button class="notebook-btn" id="toolPencil">Карандаш</button>
+                    <button class="notebook-btn" id="toolRed">Красный</button>
+                    <button class="notebook-btn" id="toolErase">Стереть</button>
+                </div>
+                <canvas id="drawingCanvas" class="drawing-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div class="overlay hidden" id="gameOverOverlay">
+        <div class="game-over-panel">
+            <h1>ВЫ ПОГИБЛИ</h1>
+            <p>Ваше путешествие окончено.</p>
+            <button class="notebook-btn" id="restartBtn">Начать заново</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="sfx.js"></script>
+    <script src="game.js"></script>
+    <script src="ui.js"></script>
+    <script src="notebook.js"></script>
+</body>
+</html>
